@@ -8,6 +8,11 @@ import { watchFiles, type Watch } from "../src/watch.ts";
 const tick = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // macOS reports writes made just before a watch starts, a little late; let them pass.
 const settle = () => tick(300);
+/** Waits up to `ms` for `ok()`; macOS can report one save as two events, late, so a save is checked by "it fired", not by an exact count. */
+async function until(ok: () => boolean, ms = 2000) {
+  for (const end = Date.now() + ms; !ok() && Date.now() < end;) await tick(20);
+  return ok();
+}
 
 /** A folder with card.json, removed after the test; watchers given to `own` are closed then, even when an assertion fails. */
 function setup(t: TestContext) {
@@ -36,11 +41,12 @@ test("saves that replace the file (write a temporary file, rename over) keep fir
   own(watchFiles([file], () => count++, 50));
   await settle(); count = 0;
   for (let i = 0; i < 3; i++) {
+    const before = count;
     const tmp = join(dir, `.card.json.${i}.tmp`);
     writeFileSync(tmp, JSON.stringify({ i }));
     renameSync(tmp, file);
+    assert.ok(await until(() => count > before), `save ${i + 1} fired`);
     await tick(200);
-    assert.equal(count, i + 1, `save ${i + 1}`);
   }
 });
 
@@ -50,10 +56,11 @@ test("saves that move the old file away and write a new one (backup-then-write e
   own(watchFiles([file], () => count++, 50));
   await settle(); count = 0;
   for (let i = 0; i < 2; i++) {
+    const before = count;
     renameSync(file, join(dir, "card.json~"));
     writeFileSync(file, JSON.stringify({ i }));
+    assert.ok(await until(() => count > before), `save ${i + 1} fired`);
     await tick(200);
-    assert.equal(count, i + 1, `save ${i + 1}`);
   }
 });
 
