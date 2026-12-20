@@ -1,0 +1,198 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "lint.example_null",
+      "pointer": "/body",
+      "offset": null,
+      "message": "A required field ends up absent with the default scenario's values.",
+      "suggestion": null
+    }
+  ],
+  "requires": {
+    "core": 1,
+    "expr": 1,
+    "spec": 1
+  },
+  "contract": {
+    "actions": {},
+    "inputs": [
+      {
+        "has_default": false,
+        "name": "temp",
+        "nullable": false,
+        "required": true,
+        "type": "number"
+      },
+      {
+        "has_default": false,
+        "items": {
+          "nullable": false,
+          "type": "number"
+        },
+        "max_items": 48,
+        "name": "history",
+        "nullable": false,
+        "required": false,
+        "type": "array"
+      }
+    ],
+    "kinds": [
+      "widget"
+    ],
+    "regions": [],
+    "requires": {
+      "core": 1,
+      "expr": 1,
+      "spec": 1
+    },
+    "sizes": [
+      "system_small",
+      "system_medium",
+      "accessory_rectangular"
+    ]
+  },
+  "checks": [
+    {
+      "kind": "values",
+      "scenario": null,
+      "at": "2026-12-14T09:00:00Z",
+      "profile": "spec=1; core=1; expr=1; structure=1; shapes=1; marks=1; cells=1; time=1; images=1; controls=1; effects=1; activity=1",
+      "locale": "en-x-aivi",
+      "time_zone": "UTC",
+      "clock": "h23",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "truncated": false,
+      "budget": {
+        "values": {
+          "used": 12,
+          "limit": 32768
+        },
+        "views": {
+          "used": 1,
+          "limit": 150
+        },
+        "cells": {
+          "used": 0,
+          "limit": 400
+        },
+        "path_commands": {
+          "used": 0,
+          "limit": 500
+        },
+        "effects": {
+          "used": 0,
+          "limit": 4
+        },
+        "text": {
+          "used": 4,
+          "limit": 2048
+        },
+        "steps": {
+          "used": 9,
+          "limit": 50000
+        }
+      },
+      "over": null
+    },
+    {
+      "kind": "values",
+      "scenario": null,
+      "at": "2026-12-14T09:00:00Z",
+      "profile": "spec=1; core=1; expr=1; structure=1; shapes=1; marks=1; cells=1; time=1; images=1; controls=1; effects=1; activity=1",
+      "locale": "en-x-aivi",
+      "time_zone": "UTC",
+      "clock": "h23",
+      "valid": false,
+      "errors": [
+        {
+          "code": "value.required",
+          "pointer": "/temp",
+          "offset": null,
+          "message": "temp is required",
+          "suggestion": null
+        }
+      ],
+      "warnings": [],
+      "truncated": false,
+      "budget": {
+        "values": {
+          "used": 7,
+          "limit": 32768
+        },
+        "views": {
+          "used": 0,
+          "limit": 150
+        },
+        "cells": {
+          "used": 0,
+          "limit": 400
+        },
+        "path_commands": {
+          "used": 0,
+          "limit": 500
+        },
+        "effects": {
+          "used": 0,
+          "limit": 4
+        },
+        "text": {
+          "used": 0,
+          "limit": 2048
+        },
+        "steps": {
+          "used": 0,
+          "limit": 50000
+        }
+      },
+      "over": null
+    },
+    {
+      "kind": "scenario",
+      "scenario": "Cold",
+      "at": "2026-12-14T06:00:00Z",
+      "profile": "spec=1; core=1; expr=1; structure=1; shapes=1; marks=1; cells=1; time=1; images=1; controls=1; effects=1; activity=1",
+      "locale": "en-x-aivi",
+      "time_zone": "UTC",
+      "clock": "h23",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "truncated": false,
+      "budget": {
+        "values": {
+          "used": 11,
+          "limit": 32768
+        },
+        "views": {
+          "used": 1,
+          "limit": 150
+        },
+        "cells": {
+          "used": 0,
+          "limit": 400
+        },
+        "path_commands": {
+          "used": 0,
+          "limit": 500
+        },
+        "effects": {
+          "used": 0,
+          "limit": 4
+        },
+        "text": {
+          "used": 2,
+          "limit": 2048
+        },
+        "steps": {
+          "used": 9,
+          "limit": 50000
+        }
+      },
+      "over": null
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "released": false,
+  "version": {
+    "id": "0196a0c5-2c3d-7d4e-9f50-6b7c8d9e0f13",
+    "number": null,
+    "released": false,
+    "created_at": "2026-11-16T08:00:00Z",
+    "released_at": null,
+    "hash": "e0d2747b9ab7abb6eb65e0373fa1b428a28bd6d8a2380106dcc080f58005ee14",
+    "requires": {
+      "spec": 1,
+      "core": 1,
+      "shapes": 1,
+      "marks": 1,
+      "expr": 1
+    }
+  },
+  "summary": {
+    "number": "3.0",
+    "previous_number": "2.0",
+    "breaking": true,
+    "changes": [
+      {
+        "code": "input_removed",
+        "breaking": true,
+        "pointer": null,
+        "message": "Input `history` was removed."
+      },
+      {
+        "code": "input_added",
+        "breaking": false,
+        "pointer": "/inputs/1",
+        "message": "Optional input `humidity` was added."
+      }
+    ],
+    "needs_values": [
+      {
+        "kind": "widget",
+        "id": "0196a0c6-3d4e-7e5f-a061-7c8d9e0f1a21",
+        "slug": "garden",
+        "name": "Garden",
+        "inputs": [
+          "history"
+        ]
+      }
+    ],
+    "devices_unable": 2
+  },
+  "applied_to": []
+}

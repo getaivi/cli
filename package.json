@@ -1,0 +1,50 @@
+{
+  "name": "@getaivi/cli",
+  "version": "1.0.0",
+  "description": "Preview Aivi custom templates on your phone while you write them",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getaivi/cli.git"
+  },
+  "homepage": "https://github.com/getaivi/cli#readme",
+  "type": "module",
+  "bin": {
+    "aivi": "bin/aivi.js"
+  },
+  "exports": {
+    "./staff": {
+      "types": [
+        "./src/staff.ts",
+        "./dist/staff.d.ts"
+      ],
+      "default": "./lib/staff.js"
+    },
+    "./node-check": {
+      "types": "./bin/node-check.d.ts",
+      "default": "./bin/node-check.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "guide.md",
+    "lib",
+    "skill"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --expose-gc --import ./test/setup.ts --test test/*.test.ts",
+    "typecheck": "tsc -p .",
+    "vectors": "node scripts/vectors.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "~5.9.3"
+  }
+}

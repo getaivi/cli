@@ -1,0 +1,202 @@
+---
+name: Release
+
+# Run by hand. Plan computes the next version and the release notes from the
+# Conventional Commit subjects with git-cliff (cliff.toml). Build tests that
+# commit and packs it once, read-only. Publish (in the npm-publish
+# environment, which needs a maintainer's approval) attests the tarball, hands
+# that exact tarball to npm, then tags vX.Y.Z and creates the GitHub release
+# with the tarball and its SHA-256 attached. Everything happens in this one
+# workflow on purpose: tags and releases created with GITHUB_TOKEN never
+# trigger other workflows.
+#
+# npm: trusted publishing (OIDC), so no npm token exists anywhere, and npm
+# adds provenance itself. Trusted publishers created after 2026-09-03 allow
+# staged publishing only, so the job runs `npm stage publish`: the release
+# waits on npmjs.com until a maintainer approves it there with 2FA. A
+# prerelease version (1.2.0-beta.1) goes to the `next` dist-tag. A re-run
+# skips npm when the version is already published and goes on to the tag
+# and the release.
+#
+# Publishing stays off while package.json says "private": true. Before the
+# first release:
+#   - package.json: remove "private": true;
+#   - npmjs.com: add this repository, this workflow file (release.yaml) and
+#     the npm-publish environment as the trusted publisher of @getaivi/cli;
+#   - GitHub: create the npm-publish environment with required reviewers.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump (auto = from the commits)
+        type: choice
+        default: auto
+        options: [auto, patch, minor, major]
+      dry_run:
+        description: Plan, test and pack, without publishing or tagging
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      version: ${{ steps.plan.outputs.version }}
+      target: ${{ steps.plan.outputs.target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+
+      - name: Compute the version and the notes
+        id: plan
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: .github/scripts/release-plan.sh
+
+      - name: Publishing is on
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if [ "$(node -p 'require("./package.json").private === true')" = true ]; then
+            echo '::error::package.json is "private": true, so publishing is off. See the notes at the top of release.yaml.'
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-notes
+          path: notes.md
+
+  build:
+    name: Test and pack
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      tarball: ${{ steps.pack.outputs.tarball }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ needs.plan.outputs.target }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26"
+
+      - run: npm ci --ignore-scripts
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Pack
+        id: pack
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          set -eu
+          npm version --no-git-tag-version --allow-same-version "$VERSION"
+          npm run build
+          node .github/scripts/check-pack.mjs
+          mkdir out
+          npm pack --ignore-scripts --pack-destination out
+          cd out
+          tarball="$(ls getaivi-cli-*.tgz)"
+          sha256sum "$tarball" > "$tarball.sha256"
+          cat "$tarball.sha256"
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: package
+          path: out/
+          if-no-files-found: error
+
+  publish:
+    name: Publish, tag and release
+    needs: [plan, build]
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm-publish
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      TARBALL: ${{ needs.build.outputs.tarball }}
+      VERSION: ${{ needs.plan.outputs.version }}
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: package
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-notes
+
+      - name: Checksum
+        run: sha256sum --check "$TARBALL.sha256"
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ needs.build.outputs.tarball }}
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "26"
+          registry-url: https://registry.npmjs.org
+
+      # `npm stage publish` needs a recent npm.
+      - run: npm install -g npm@latest
+
+      - name: Stage on npm
+        run: |
+          set -eu
+          if npm view "@getaivi/cli@$VERSION" version > /dev/null 2>&1; then
+            echo "@getaivi/cli@$VERSION is already on npm: skipping"
+            exit 0
+          fi
+          dist_tag=()
+          case "$VERSION" in *-*) dist_tag=(--tag next) ;; esac
+          npm stage publish "./$TARBALL" --access public ${dist_tag[@]+"${dist_tag[@]}"}
+          echo "Staged @getaivi/cli@$VERSION: approve it on npmjs.com." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create the tag and the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET: ${{ needs.plan.outputs.target }}
+        run: |
+          set -eu
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "$TAG is already released: skipping"
+            exit 0
+          fi
+          prerelease=()
+          case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
+          gh release create "$TAG" "$TARBALL" "$TARBALL.sha256" \
+            --target "$TARGET" --title "$TAG" --notes-file notes.md \
+            ${prerelease[@]+"${prerelease[@]}"}

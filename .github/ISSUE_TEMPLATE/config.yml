@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Custom templates docs
+    url: https://docs.getaivi.app/custom-templates/
+    about: Getting started, how-to guides and the template language reference.
+  - name: Questions and ideas
+    url: https://github.com/getaivi/community/discussions
+    about: Ask the community, share a template or talk through an idea.
+  - name: Aivi app and account support
+    url: https://docs.getaivi.app/support/
+    about: Questions about the app, your subscription or your account.

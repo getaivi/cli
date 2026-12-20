@@ -1,0 +1,4 @@
+{
+  "detail": "No category has that slug; GET /template-categories (aivi categories) lists them.",
+  "code": "unknown_category"
+}

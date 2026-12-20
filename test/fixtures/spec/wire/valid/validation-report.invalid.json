@@ -1,0 +1,15 @@
+{
+  "valid": false,
+  "errors": [
+    {
+      "code": "expr.unknown_function",
+      "pointer": "/body/children/0/text",
+      "offset": 1,
+      "message": "Unknown function `formt`.",
+      "suggestion": "format"
+    }
+  ],
+  "warnings": [],
+  "requires": null,
+  "contract": null
+}

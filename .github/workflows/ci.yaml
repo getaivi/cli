@@ -1,0 +1,81 @@
+---
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels that pull request's older run of
+# this workflow. Pushes to main and manual runs are never cancelled: each
+# gets its own group.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-latest]
+        node: ["26"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - run: npm ci --ignore-scripts
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      # The package as `npm install` puts it: built, checked for unexpected
+      # files and dependencies, packed, installed from the .tgz into an
+      # empty folder, and run from there, so a file left out of `files` or
+      # TypeScript that Node won't run under node_modules fails here, not
+      # for a user. `aivi docs` reads the test fixtures from a local
+      # server, not docs.getaivi.app.
+      - name: Packed package
+        shell: bash
+        env:
+          AIVI_NO_NOTICE: "1"
+          AIVI_NO_SKILL_SYNC: "1"
+        run: |
+          set -eu
+          npm run build
+          node .github/scripts/check-pack.mjs
+          mkdir ../packed
+          npm pack --ignore-scripts --pack-destination ../packed
+          repo="$PWD"
+          cd ../packed
+          npm init -y > /dev/null
+          npm install --ignore-scripts --no-audit --no-fund ./getaivi-cli-*.tgz
+          export AIVI_CONFIG_DIR="$PWD/config"
+          node "$repo/test/fake-docs.ts" > docs-url.txt &
+          docs=$!
+          for _ in $(seq 100); do [ -s docs-url.txt ] && break; sleep 0.1; done
+          export AIVI_DOCS_URL="$(cat docs-url.txt)"
+          npx --no-install aivi --help > help.txt
+          npx --no-install aivi guide > guide.txt
+          npx --no-install aivi docs hstack > hstack.txt
+          grep -q '^Agents: run `aivi guide` first\.$' help.txt
+          head -n 1 guide.txt | grep -q '^# Aivi custom templates: the guide for aivi '
+          head -n 1 hstack.txt | grep -q '^### `hstack`$'
+          # The staff entry point, from dist/ with its types.
+          node --input-type=module -e 'const m = await import("@getaivi/cli/staff"); if (typeof m.runCommand !== "function" || typeof m.CommandError !== "function") process.exit(1)'
+          test -s node_modules/@getaivi/cli/dist/staff.d.ts
+          kill "$docs"

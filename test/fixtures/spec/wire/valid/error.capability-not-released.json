@@ -1,0 +1,4 @@
+{
+  "detail": "This template needs shapes 2 (released apps draw 1). No released app can draw it yet.",
+  "code": "capability_not_released"
+}

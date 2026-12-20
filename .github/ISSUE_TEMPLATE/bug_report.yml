@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in aivi does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions about the Aivi app or your account belong at https://docs.getaivi.app/support/.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: aivi version
+      description: The output of `aivi --version`.
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version and operating system
+      placeholder: "Node.js 26.1.0 on macOS 27.2"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Aivi app version and device
+      placeholder: "Aivi 3.0.0 on iPhone"
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: >-
+        The command's output, or its `--json` output. Leave out pairing codes and tokens.
+      render: text

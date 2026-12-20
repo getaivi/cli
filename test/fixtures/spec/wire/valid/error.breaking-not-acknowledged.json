@@ -1,0 +1,35 @@
+{
+  "detail": "This release breaks 1 of your widgets. Send acknowledge_breaking to apply it.",
+  "code": "breaking_change_not_acknowledged",
+  "summary": {
+    "number": "3.0",
+    "previous_number": "2.0",
+    "breaking": true,
+    "changes": [
+      {
+        "code": "input_removed",
+        "breaking": true,
+        "pointer": null,
+        "message": "Input `history` was removed."
+      },
+      {
+        "code": "input_added",
+        "breaking": false,
+        "pointer": "/inputs/1",
+        "message": "Optional input `humidity` was added."
+      }
+    ],
+    "needs_values": [
+      {
+        "kind": "widget",
+        "id": "0196a0c6-3d4e-7e5f-a061-7c8d9e0f1a21",
+        "slug": "garden",
+        "name": "Garden",
+        "inputs": [
+          "history"
+        ]
+      }
+    ],
+    "devices_unable": 2
+  }
+}

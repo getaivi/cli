@@ -1,0 +1,29 @@
+{
+  "detail": "The template has 2 errors.",
+  "code": "template_invalid",
+  "errors": [
+    {
+      "code": "expr.unknown_function",
+      "pointer": "/body/children/0/text",
+      "offset": 1,
+      "message": "Unknown function `formt`.",
+      "suggestion": "format"
+    },
+    {
+      "code": "schema.missing",
+      "pointer": "",
+      "offset": null,
+      "message": "The template must name its spec in `$schema`.",
+      "suggestion": null
+    }
+  ],
+  "warnings": [
+    {
+      "code": "lint.example_null",
+      "pointer": "/body",
+      "offset": null,
+      "message": "A required field ends up absent with the default scenario's values.",
+      "suggestion": null
+    }
+  ]
+}

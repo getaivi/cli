@@ -1,0 +1,56 @@
+{
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "lint.example_null",
+      "pointer": "/body",
+      "offset": null,
+      "message": "A required field ends up absent with the default scenario's values.",
+      "suggestion": null
+    }
+  ],
+  "requires": {
+    "core": 1,
+    "expr": 1,
+    "spec": 1
+  },
+  "contract": {
+    "actions": {},
+    "inputs": [
+      {
+        "has_default": false,
+        "name": "temp",
+        "nullable": false,
+        "required": true,
+        "type": "number"
+      },
+      {
+        "has_default": false,
+        "items": {
+          "nullable": false,
+          "type": "number"
+        },
+        "max_items": 48,
+        "name": "history",
+        "nullable": false,
+        "required": false,
+        "type": "array"
+      }
+    ],
+    "kinds": [
+      "widget"
+    ],
+    "regions": [],
+    "requires": {
+      "core": 1,
+      "expr": 1,
+      "spec": 1
+    },
+    "sizes": [
+      "system_small",
+      "system_medium",
+      "accessory_rectangular"
+    ]
+  }
+}

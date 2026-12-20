@@ -1,0 +1,918 @@
+{
+ "version": 1,
+ "topics": [
+  {
+   "topic": "document",
+   "kind": "section",
+   "summary": "The file: one JSON object of at most 131,072 bytes, and its root fields."
+  },
+  {
+   "topic": "nodes",
+   "kind": "section",
+   "summary": "Every node kind, by the capability group it needs."
+  },
+  {
+   "topic": "expressions",
+   "kind": "section",
+   "summary": "Expressions: types, literals, dates, null, names and lambdas; pure, with no loops or I/O."
+  },
+  {
+   "topic": "functions",
+   "kind": "section",
+   "summary": "Every built-in function, by group, and how a call works."
+  },
+  {
+   "topic": "format",
+   "kind": "section",
+   "summary": "format(): numbers, dates and durations as text in the viewer's language."
+  },
+  {
+   "topic": "strings",
+   "kind": "section",
+   "summary": "Translations: root strings, t(key, {name: value}), plurals, and which language a viewer gets."
+  },
+  {
+   "topic": "refresh",
+   "kind": "section",
+   "summary": "When a widget is drawn again: values, $now and $stale, and the timeline."
+  },
+  {
+   "topic": "system-names",
+   "kind": "section",
+   "summary": "The system names an expression reads: $now, $family, $region, $mode, $env and the rest."
+  },
+  {
+   "topic": "inputs",
+   "kind": "section",
+   "summary": "The inputs a template takes: the JSON Schema it allows, formats and pushes."
+  },
+  {
+   "topic": "actions",
+   "kind": "section",
+   "summary": "Buttons and toggles: declared actions, their data, and where a press can be made."
+  },
+  {
+   "topic": "api",
+   "kind": "section",
+   "summary": "Using a released template: widgets and Live Activities, pushing values, reading presses."
+  },
+  {
+   "topic": "accessibility",
+   "kind": "section",
+   "summary": "What VoiceOver reads: the summary label and value, and each control."
+  },
+  {
+   "topic": "kinds",
+   "kind": "section",
+   "summary": "A template is a widget or a Live Activity, never both."
+  },
+  {
+   "topic": "limits",
+   "kind": "section",
+   "summary": "The static limits and the per-render budgets."
+  },
+  {
+   "topic": "families",
+   "kind": "section",
+   "summary": "Widget families and Live Activity regions: where each appears, its size, modes and what fits."
+  },
+  {
+   "topic": "issues",
+   "kind": "section",
+   "summary": "The families of issue codes: json, schema, field, node, expr, eval, lint and the rest."
+  },
+  {
+   "topic": "abs",
+   "kind": "function",
+   "summary": "number: `n` without its sign"
+  },
+  {
+   "topic": "min",
+   "kind": "function",
+   "summary": "number or date: the smallest (`min`) or largest (`max`). Takes one array, or two or more values. An array's nulls..."
+  },
+  {
+   "topic": "max",
+   "kind": "function",
+   "summary": "number or date: the smallest (`min`) or largest (`max`). Takes one array, or two or more values. An array's nulls..."
+  },
+  {
+   "topic": "sum",
+   "kind": "function",
+   "summary": "number: the numbers added, nulls skipped; `0` for an empty array. Another kind of element is `eval.type`"
+  },
+  {
+   "topic": "avg",
+   "kind": "function",
+   "summary": "number: the mean of the numbers, nulls skipped; null when there are none"
+  },
+  {
+   "topic": "clamp",
+   "kind": "function",
+   "summary": "number: `n` kept within `lo` to `hi`; null when `lo` is above `hi`"
+  },
+  {
+   "topic": "round",
+   "kind": "function",
+   "summary": "number: `n` with `digits` decimals (default 0). `round` goes half away from zero, `floor` down, `ceil` up. A..."
+  },
+  {
+   "topic": "floor",
+   "kind": "function",
+   "summary": "number: `n` with `digits` decimals (default 0). `round` goes half away from zero, `floor` down, `ceil` up. A..."
+  },
+  {
+   "topic": "ceil",
+   "kind": "function",
+   "summary": "number: `n` with `digits` decimals (default 0). `round` goes half away from zero, `floor` down, `ceil` up. A..."
+  },
+  {
+   "topic": "sqrt",
+   "kind": "function",
+   "summary": "number: the square root; null for a negative number"
+  },
+  {
+   "topic": "pow",
+   "kind": "function",
+   "summary": "number: `x` to the power `y`; null when that is not a finite real number"
+  },
+  {
+   "topic": "mod",
+   "kind": "function",
+   "summary": "number: the remainder, with the sign of `b`, so a negative `a` wraps round; null when `b` is 0"
+  },
+  {
+   "topic": "sin",
+   "kind": "function",
+   "summary": "number: of an angle in degrees, any size"
+  },
+  {
+   "topic": "cos",
+   "kind": "function",
+   "summary": "number: of an angle in degrees, any size"
+  },
+  {
+   "topic": "atan2",
+   "kind": "function",
+   "summary": "number: the angle of the point (`x`, `y`) in degrees, from -180 to 180; 0 for the point (0, 0)"
+  },
+  {
+   "topic": "lerp",
+   "kind": "function",
+   "summary": "number: the value a fraction `t` of the way from `a` to `b`. `t` is not limited"
+  },
+  {
+   "topic": "norm",
+   "kind": "function",
+   "summary": "number: where `n` lies from `lo` to `hi`, as 0 to 1, limited to that; null when `lo` equals `hi`"
+  },
+  {
+   "topic": "remap",
+   "kind": "function",
+   "summary": "number: `n` moved from one range to the other, limited to the output range"
+  },
+  {
+   "topic": "num",
+   "kind": "function",
+   "summary": "number: a number as itself; a string that spells a number as that number (an optional `-`, no spaces, no `+`, no..."
+  },
+  {
+   "topic": "len",
+   "kind": "function",
+   "summary": "number: the characters of a string, the elements of an array or the keys of an object; null for null. Another value..."
+  },
+  {
+   "topic": "str",
+   "kind": "function",
+   "summary": "string: a string as itself; a number in its plain form (never in the viewer's language: `format` writes for people);..."
+  },
+  {
+   "topic": "upper",
+   "kind": "function",
+   "summary": "string: in capitals, or in small letters, the same in every language"
+  },
+  {
+   "topic": "lower",
+   "kind": "function",
+   "summary": "string: in capitals, or in small letters, the same in every language"
+  },
+  {
+   "topic": "capitalize",
+   "kind": "function",
+   "summary": "string: the first character in capitals, as `upper` writes it (which may be more than one character), and the rest..."
+  },
+  {
+   "topic": "trim",
+   "kind": "function",
+   "summary": "string: without spaces, tabs and line breaks at either end"
+  },
+  {
+   "topic": "contains",
+   "kind": "function",
+   "summary": "bool: whether a string contains a string (the empty string is in every string), or an array has an element equal to..."
+  },
+  {
+   "topic": "starts_with",
+   "kind": "function",
+   "summary": "bool: whether `s` starts or ends with the other string"
+  },
+  {
+   "topic": "ends_with",
+   "kind": "function",
+   "summary": "bool: whether `s` starts or ends with the other string"
+  },
+  {
+   "topic": "replace",
+   "kind": "function",
+   "summary": "string: every `from` replaced by `to`, left to right; an empty `from` changes nothing"
+  },
+  {
+   "topic": "split",
+   "kind": "function",
+   "summary": "array of strings: the parts between the separators; null when the separator is empty"
+  },
+  {
+   "topic": "join",
+   "kind": "function",
+   "summary": "string: the elements joined by the separator. Nulls are skipped; numbers, bools and dates are written as `str`..."
+  },
+  {
+   "topic": "pad_start",
+   "kind": "function",
+   "summary": "string: `s` filled up to `length` characters with `fill` (default a space) at the start or the end; null when `fill`..."
+  },
+  {
+   "topic": "pad_end",
+   "kind": "function",
+   "summary": "string: `s` filled up to `length` characters with `fill` (default a space) at the start or the end; null when `fill`..."
+  },
+  {
+   "topic": "truncate",
+   "kind": "function",
+   "summary": "string: `s` when it has at most `length` characters, else its first `length - 1` and `…`; null when `length` is negative"
+  },
+  {
+   "topic": "repeat",
+   "kind": "function",
+   "summary": "string: `s` written `count` times; null when `count` is negative"
+  },
+  {
+   "topic": "flag",
+   "kind": "function",
+   "summary": "string: the flag emoji of a two-letter region code, in either case, when the region is one of the 259 that have a..."
+  },
+  {
+   "topic": "slice",
+   "kind": "function",
+   "summary": "string or array: the part from `start` up to, not including, `end` (default: to the end). A negative position counts..."
+  },
+  {
+   "topic": "t",
+   "kind": "function",
+   "summary": "string: the entry for `key` in the selected table, with each `{name}` replaced by its argument, converted as a text..."
+  },
+  {
+   "topic": "first",
+   "kind": "function",
+   "summary": "any: the first or last element; null for an empty array"
+  },
+  {
+   "topic": "last",
+   "kind": "function",
+   "summary": "any: the first or last element; null for an empty array"
+  },
+  {
+   "topic": "reverse",
+   "kind": "function",
+   "summary": "array: the elements in the opposite order"
+  },
+  {
+   "topic": "concat",
+   "kind": "function",
+   "summary": "array: two or more arrays joined"
+  },
+  {
+   "topic": "range",
+   "kind": "function",
+   "summary": "array of numbers: from `start` up to, not including, `end`, `step` apart (default 1); counting down for a negative..."
+  },
+  {
+   "topic": "sort",
+   "kind": "function",
+   "summary": "array: in ascending order: all numbers, all strings (by character code, so capitals first) or all dates, else..."
+  },
+  {
+   "topic": "sort_by",
+   "kind": "function",
+   "summary": "array: the elements ordered by their keys, as `sort` orders them; equal keys keep their order"
+  },
+  {
+   "topic": "index_of",
+   "kind": "function",
+   "summary": "number: the index, from 0, of the first element equal to `value`; null when none is"
+  },
+  {
+   "topic": "index_of_min",
+   "kind": "function",
+   "summary": "number: the index of the first smallest or largest element, nulls skipped; null when there is none. Numbers or dates"
+  },
+  {
+   "topic": "index_of_max",
+   "kind": "function",
+   "summary": "number: the index of the first smallest or largest element, nulls skipped; null when there is none. Numbers or dates"
+  },
+  {
+   "topic": "map",
+   "kind": "function",
+   "summary": "array: the lambda's value for each element; `(x, i) => ...` also gets the index"
+  },
+  {
+   "topic": "filter",
+   "kind": "function",
+   "summary": "array: the elements whose condition is true"
+  },
+  {
+   "topic": "find_index",
+   "kind": "function",
+   "summary": "number: the index of the first element whose condition is true; null when none is"
+  },
+  {
+   "topic": "any",
+   "kind": "function",
+   "summary": "bool: whether the condition holds for some element, or for every element. `any` of an empty array is false, `all` true"
+  },
+  {
+   "topic": "all",
+   "kind": "function",
+   "summary": "bool: whether the condition holds for some element, or for every element. `any` of an empty array is false, `all` true"
+  },
+  {
+   "topic": "keys",
+   "kind": "function",
+   "summary": "array of strings: the keys, sorted"
+  },
+  {
+   "topic": "date",
+   "kind": "function",
+   "summary": "date: a date as itself; a number as that many seconds after 1 January 1970 UTC; a string such as..."
+  },
+  {
+   "topic": "start_of_day",
+   "kind": "function",
+   "summary": "date: the first instant of `d`'s day in the zone"
+  },
+  {
+   "topic": "add_days",
+   "kind": "function",
+   "summary": "date: the same time of day `days` calendar days later, or earlier for a negative number, kept across a change to or..."
+  },
+  {
+   "topic": "same_day",
+   "kind": "function",
+   "summary": "bool: whether both dates fall on one calendar day in the zone"
+  },
+  {
+   "topic": "date_part",
+   "kind": "function",
+   "summary": "number: one field of the date in the zone: `'year'`, `'month'` (1 to 12), `'day'`, `'weekday'` (1 Monday to 7..."
+  },
+  {
+   "topic": "mix",
+   "kind": "function",
+   "summary": "string: the colour a fraction `t` (limited to 0 to 1) of the way from `a` to `b`"
+  },
+  {
+   "topic": "color_scale",
+   "kind": "function",
+   "summary": "string: the colour for `n` on a scale of `[number, colour]` pairs, mixed between the two stops around it; the first..."
+  },
+  {
+   "topic": "step_scale",
+   "kind": "function",
+   "summary": "any: the value of the last `[number, value]` pair whose number is at most `n`; the first pair's value below them..."
+  },
+  {
+   "topic": "fn",
+   "kind": "section",
+   "summary": "Root fn: functions of your own, so a formula is written once."
+  },
+  {
+   "topic": "root",
+   "kind": "section",
+   "summary": "Every root field of a template."
+  },
+  {
+   "topic": "activity",
+   "kind": "section",
+   "summary": "The fields of a Live Activity (activity): its regions and labels."
+  },
+  {
+   "topic": "fields",
+   "kind": "section",
+   "summary": "The fields every node takes: type, id, note, let, show and fallback."
+  },
+  {
+   "topic": "modifiers",
+   "kind": "section",
+   "summary": "Modifiers every node marked modifiers: yes takes, in the order they apply."
+  },
+  {
+   "topic": "family",
+   "kind": "node",
+   "summary": "Picks one case by widget family: the exact family, else `system` or `accessory`, else `default`."
+  },
+  {
+   "topic": "mode",
+   "kind": "node",
+   "summary": "Picks one case by display mode (`$mode`), else `default`, else nothing."
+  },
+  {
+   "topic": "when",
+   "kind": "node",
+   "summary": "Draws `then` when `if` is true, otherwise `else` (or nothing)."
+  },
+  {
+   "topic": "each",
+   "kind": "node",
+   "summary": "Repeats `item` once per element of `in`."
+  },
+  {
+   "topic": "use",
+   "kind": "node",
+   "summary": "Draws the definition `ref` with its parameters bound from `with`."
+  },
+  {
+   "topic": "group",
+   "kind": "node",
+   "summary": "Its children, placed directly in the parent container."
+  },
+  {
+   "topic": "vstack",
+   "kind": "node",
+   "summary": "Children top to bottom."
+  },
+  {
+   "topic": "hstack",
+   "kind": "node",
+   "summary": "Children leading to trailing."
+  },
+  {
+   "topic": "zstack",
+   "kind": "node",
+   "summary": "Children back to front."
+  },
+  {
+   "topic": "grid",
+   "kind": "node",
+   "summary": "Children in rows of `columns`, columns sized to their widest cell."
+  },
+  {
+   "topic": "table",
+   "kind": "node",
+   "summary": "Rows of cells in shared columns: each `table_row` child is a row, and entry n of a row is the cell of column n,..."
+  },
+  {
+   "topic": "table_row",
+   "kind": "node",
+   "summary": "One row of a `table`: entry n of `children` is the cell of column n. Only inside a `table`. Takes the inherited..."
+  },
+  {
+   "topic": "fits",
+   "kind": "node",
+   "summary": "Draws the first child that fits the offered space on `axis`; the last child if none fits."
+  },
+  {
+   "topic": "geometry",
+   "kind": "node",
+   "summary": "Takes all offered space and binds its size for its children, which are layered like a `zstack`."
+  },
+  {
+   "topic": "spacer",
+   "kind": "node",
+   "summary": "Flexible space along the parent stack's axis."
+  },
+  {
+   "topic": "divider",
+   "kind": "node",
+   "summary": "A hairline across the parent stack's axis."
+  },
+  {
+   "topic": "clear",
+   "kind": "node",
+   "summary": "Transparent, takes all offered space."
+  },
+  {
+   "topic": "text",
+   "kind": "node",
+   "summary": "A run of text. Exactly one of `text` and `runs`."
+  },
+  {
+   "topic": "value",
+   "kind": "node",
+   "summary": "An Aivi value: a string, a number, or the object `{value, text_color, formatter}`. With a `formatter` the value is a..."
+  },
+  {
+   "topic": "hero",
+   "kind": "node",
+   "summary": "A large number with a small unit, as the gauge and trend templates draw it."
+  },
+  {
+   "topic": "symbol",
+   "kind": "node",
+   "summary": "An SF Symbol. Sized by the font fields."
+  },
+  {
+   "topic": "image",
+   "kind": "node",
+   "summary": "A picture through the app's picture pipeline (downloaded and downsampled by the app, never by the extension)."
+  },
+  {
+   "topic": "rect",
+   "kind": "node",
+   "summary": "A rectangle."
+  },
+  {
+   "topic": "rounded_rect",
+   "kind": "node",
+   "summary": "A rounded rectangle."
+  },
+  {
+   "topic": "circle",
+   "kind": "node",
+   "summary": "A circle fitted in the bounds."
+  },
+  {
+   "topic": "capsule",
+   "kind": "node",
+   "summary": "A capsule."
+  },
+  {
+   "topic": "ellipse",
+   "kind": "node",
+   "summary": "An ellipse."
+  },
+  {
+   "topic": "arc",
+   "kind": "node",
+   "summary": "A stroked arc of a circle, inset by half the line width."
+  },
+  {
+   "topic": "line",
+   "kind": "node",
+   "summary": "A straight stroked segment between two unit points."
+  },
+  {
+   "topic": "path",
+   "kind": "node",
+   "summary": "A custom shape. Exactly one of `points` and `d`. Path data takes SVG's commands `M` (move), `L` (line), `H` and `V`..."
+  },
+  {
+   "topic": "vector",
+   "kind": "node",
+   "summary": "Several filled or stroked paths in one view box: one drawn view. Every path counts: its characters toward the text..."
+  },
+  {
+   "topic": "plot",
+   "kind": "node",
+   "summary": "A chart of layered marks."
+  },
+  {
+   "topic": "sparkline",
+   "kind": "node",
+   "summary": "A small line of numbers, as the trend template draws it."
+  },
+  {
+   "topic": "cells",
+   "kind": "node",
+   "summary": "A grid of square cells, one per value: one drawn view. `cell_fill` and `cell_opacity` are evaluated once per cell..."
+  },
+  {
+   "topic": "timer_text",
+   "kind": "node",
+   "summary": "Text that counts by itself: the system draws it and keeps it current between renders, in a widget and on a Live..."
+  },
+  {
+   "topic": "timed_progress",
+   "kind": "node",
+   "summary": "Progress from `start` to `end` that advances by itself; it shows the time remaining."
+  },
+  {
+   "topic": "icon_chip",
+   "kind": "node",
+   "summary": "An icon on a tinted rounded square."
+  },
+  {
+   "topic": "dial",
+   "kind": "node",
+   "summary": "The gauge template's ring with its reading."
+  },
+  {
+   "topic": "gauge",
+   "kind": "node",
+   "summary": "A system gauge."
+  },
+  {
+   "topic": "stat_row",
+   "kind": "node",
+   "summary": "Labelled values in equal columns."
+  },
+  {
+   "topic": "accessory_circular",
+   "kind": "node",
+   "summary": "The circular Lock Screen layout: an icon over a short value."
+  },
+  {
+   "topic": "accessory_inline",
+   "kind": "node",
+   "summary": "The inline Lock Screen layout: one line beside the date."
+  },
+  {
+   "topic": "accessory_header",
+   "kind": "node",
+   "summary": "The rectangular Lock Screen header: icon, name and a trailing node."
+  },
+  {
+   "topic": "corner_hero",
+   "kind": "node",
+   "summary": "The watch corner's curved reading."
+  },
+  {
+   "topic": "corner_glyph",
+   "kind": "node",
+   "summary": "The watch corner's icon."
+  },
+  {
+   "topic": "button",
+   "kind": "node",
+   "summary": "Its children are a button that sends the action."
+  },
+  {
+   "topic": "toggle",
+   "kind": "node",
+   "summary": "Its children are a toggle that sends the action with the opposite of `on`."
+  },
+  {
+   "topic": "action_tile",
+   "kind": "node",
+   "summary": "The switchboard template's tile for one action, drawn in that tile's own type: text style fields such as `font` and..."
+  },
+  {
+   "topic": "action_placeholder",
+   "kind": "node",
+   "summary": "An empty tile slot."
+  },
+  {
+   "topic": "link",
+   "kind": "node",
+   "summary": "Its children open a URL when tapped, where a press can be made (`$env.interactive`); elsewhere it draws its children..."
+  },
+  {
+   "topic": "progress_bar",
+   "kind": "node",
+   "summary": "A progress bar, segmented or not, as the built-in progress templates draw it: with `segments`, the fill runs through..."
+  },
+  {
+   "topic": "activity_icon",
+   "kind": "node",
+   "summary": "An activity's icon, with gradient and palette support."
+  },
+  {
+   "topic": "progress_ring",
+   "kind": "node",
+   "summary": "A small progress ring with an optional icon."
+  },
+  {
+   "topic": "compact_value",
+   "kind": "node",
+   "summary": "An Aivi value sized for the Dynamic Island's compact slots; in a width-limited slot it shows the narrow form."
+  },
+  {
+   "topic": "narrow_value",
+   "kind": "node",
+   "summary": "A number with a small unit for the width-limited compact slot."
+  },
+  {
+   "topic": "activity_picture",
+   "kind": "node",
+   "summary": "A cached picture, or an icon tile when there is none."
+  },
+  {
+   "topic": "activity_reading",
+   "kind": "node",
+   "summary": "A value with its unit and label."
+  },
+  {
+   "topic": "activity_stats",
+   "kind": "node",
+   "summary": "Up to three small labelled stats."
+  },
+  {
+   "topic": "activity_actions",
+   "kind": "node",
+   "summary": "A row of up to three action buttons with pending and no-response overlays."
+  },
+  {
+   "topic": "frame",
+   "kind": "shape",
+   "summary": "A frame. Fixed `width`/`height` apply first, then the flexible bounds."
+  },
+  {
+   "topic": "padding",
+   "kind": "shape",
+   "summary": "Per-edge padding in points."
+  },
+  {
+   "topic": "offset",
+   "kind": "shape",
+   "summary": "A translation in points."
+  },
+  {
+   "topic": "unit_point",
+   "kind": "shape",
+   "summary": "A point as fractions of a rectangle: 0, 0 is the top leading corner."
+  },
+  {
+   "topic": "shadow",
+   "kind": "shape",
+   "summary": "A drop shadow."
+  },
+  {
+   "topic": "glow",
+   "kind": "shape",
+   "summary": "A coloured zero-offset shadow, drawn twice (radius, then half the radius)."
+  },
+  {
+   "topic": "gradient_stop",
+   "kind": "shape",
+   "summary": "One gradient stop."
+  },
+  {
+   "topic": "paint_object",
+   "kind": "shape",
+   "summary": "A paint with an opacity, or a gradient."
+  },
+  {
+   "topic": "icon_object",
+   "kind": "shape",
+   "summary": "An Aivi icon: the same object the built-in templates take."
+  },
+  {
+   "topic": "text_run",
+   "kind": "shape",
+   "summary": "One styled run of a `text` node."
+  },
+  {
+   "topic": "stat_cell",
+   "kind": "shape",
+   "summary": "One cell of a `stat_row`."
+  },
+  {
+   "topic": "vector_path",
+   "kind": "shape",
+   "summary": "One path of a `vector`."
+  },
+  {
+   "topic": "plot_layer",
+   "kind": "shape",
+   "summary": "One mark of a `plot`."
+  },
+  {
+   "topic": "action",
+   "kind": "shape",
+   "summary": "One declared action (root `actions`)."
+  },
+  {
+   "topic": "asset",
+   "kind": "shape",
+   "summary": "One declared picture asset (root `assets`): exactly one of `file`, the PNG next to the template that a tool previews..."
+  },
+  {
+   "topic": "asset_ref",
+   "kind": "shape",
+   "summary": "A picture uploaded with the template."
+  },
+  {
+   "topic": "images_budget",
+   "kind": "shape",
+   "summary": "The picture budget a template with `image` nodes declares."
+  },
+  {
+   "topic": "bar_segment",
+   "kind": "shape",
+   "summary": "One segment of a `progress_bar`, after the built-in progress activity's segment (`value`, `fill_color`,..."
+  },
+  {
+   "topic": "table_column",
+   "kind": "shape",
+   "summary": "One column of a `table`."
+  },
+  {
+   "topic": "activity_action",
+   "kind": "shape",
+   "summary": "One button of `activity_actions`."
+  },
+  {
+   "topic": "paints",
+   "kind": "section",
+   "summary": "Paints: roles, palette names, colours, opacities and gradients."
+  },
+  {
+   "topic": "assets",
+   "kind": "section",
+   "summary": "A template's own pictures: PNG files next to it, their limits, and a recipe for pixel art."
+  },
+  {
+   "topic": "examples",
+   "kind": "section",
+   "summary": "Whole templates that validate, to start from."
+  },
+  {
+   "topic": "example-climate",
+   "kind": "example",
+   "summary": "Widget: Room climate in five sizes: one set of inputs, a shared reading, and a layout per size."
+  },
+  {
+   "topic": "example-delivery",
+   "kind": "example",
+   "summary": "Live Activity: A delivery as a Live Activity: status and a live countdown on the Lock Screen, progress in the..."
+  },
+  {
+   "topic": "example-delivery-values",
+   "kind": "example",
+   "summary": "Sample values for example-delivery."
+  },
+  {
+   "topic": "example-departures",
+   "kind": "example",
+   "summary": "Widget: A departures board as a table: the line, where it goes, a delay when there is one, the platform and when it..."
+  },
+  {
+   "topic": "example-departures-values",
+   "kind": "example",
+   "summary": "Sample values for example-departures."
+  },
+  {
+   "topic": "example-laundry-widget",
+   "kind": "example",
+   "summary": "Widget: A washing machine as a widget in two sizes: the time left and a pause toggle on the Home Screen, a progress..."
+  },
+  {
+   "topic": "example-laundry-widget-values",
+   "kind": "example",
+   "summary": "Sample values for example-laundry-widget."
+  },
+  {
+   "topic": "example-laundry",
+   "kind": "example",
+   "summary": "Live Activity: A washing machine as a Live Activity: the time left, a live spoken value and a pause toggle on the..."
+  },
+  {
+   "topic": "example-laundry-values",
+   "kind": "example",
+   "summary": "Sample values for example-laundry."
+  },
+  {
+   "topic": "example-room",
+   "kind": "example",
+   "summary": "Widget: Room temperature: the room's name, a large reading tinted by how warm it is, and the humidity when it is sent."
+  },
+  {
+   "topic": "example-room-values",
+   "kind": "example",
+   "summary": "Sample values for example-room."
+  }
+ ],
+ "aliases": {
+  "paint": "paints",
+  "color": "paints",
+  "colors": "paints",
+  "colour": "paints",
+  "colours": "paints",
+  "example": "examples",
+  "formatting": "format",
+  "function": "functions",
+  "timeline": "refresh",
+  "time": "refresh",
+  "sizes": "families",
+  "size": "families",
+  "translations": "strings",
+  "translation": "strings",
+  "i18n": "strings",
+  "plurals": "strings",
+  "plural": "strings",
+  "languages": "strings",
+  "sprite": "assets",
+  "sprites": "assets",
+  "pixel-art": "assets",
+  "pixels": "assets",
+  "artwork": "assets",
+  "presses": "api",
+  "press": "api",
+  "events": "api",
+  "event": "api",
+  "webhooks": "api",
+  "webhook": "api",
+  "publish": "api",
+  "push": "api"
+ }
+}

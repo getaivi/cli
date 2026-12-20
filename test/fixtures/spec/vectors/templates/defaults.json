@@ -1,0 +1,348 @@
+{
+ "description": "Valid templates and their default values (section 4.6): the default scenario's values, the default instant as written (null when the default scenario has no `at`) and the default scenario's name.",
+ "vectors": [
+  {
+   "id": "defaults-001",
+   "description": "one scenario is the default without default_scenario: its values as written, and no instant",
+   "template": {
+    "$schema": "https://docs.getaivi.app/schema/custom-template/v1.json",
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "temp": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "tags": {
+       "type": "array",
+       "maxItems": 4,
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "title",
+      "tags"
+     ]
+    },
+    "families": [
+     "system_small"
+    ],
+    "a11y_label": "x",
+    "body": {
+     "type": "text",
+     "text": "x"
+    },
+    "scenarios": {
+     "Kitchen": {
+      "values": {
+       "title": "Kitchen",
+       "tags": []
+      }
+     }
+    }
+   },
+   "expect": {
+    "values": {
+     "title": "Kitchen",
+     "tags": []
+    },
+    "at": null,
+    "scenario": "Kitchen"
+   }
+  },
+  {
+   "id": "defaults-002",
+   "description": "one scenario named by default_scenario: its at is the default instant, as written",
+   "template": {
+    "$schema": "https://docs.getaivi.app/schema/custom-template/v1.json",
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "temp": {
+       "type": "number"
+      },
+      "on": {
+       "type": "boolean"
+      },
+      "rows": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "v": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "until": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "pic": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ]
+    },
+    "families": [
+     "system_small"
+    ],
+    "a11y_label": "{title}",
+    "body": {
+     "type": "text",
+     "text": "{title}"
+    },
+    "default_scenario": "Desk",
+    "scenarios": {
+     "Desk": {
+      "values": {
+       "title": "Desk"
+      },
+      "at": "2026-07-17T17:07:00+02:00"
+     }
+    }
+   },
+   "expect": {
+    "values": {
+     "title": "Desk"
+    },
+    "at": "2026-07-17T17:07:00+02:00",
+    "scenario": "Desk"
+   }
+  },
+  {
+   "id": "defaults-003",
+   "description": "default_scenario names the default, wherever it is in the object; another's at says nothing",
+   "template": {
+    "$schema": "https://docs.getaivi.app/schema/custom-template/v1.json",
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "temp": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "tags": {
+       "type": "array",
+       "maxItems": 4,
+       "items": {
+        "type": "string"
+       }
+      }
+     },
+     "required": [
+      "title",
+      "tags"
+     ]
+    },
+    "families": [
+     "system_small"
+    ],
+    "a11y_label": "x",
+    "body": {
+     "type": "text",
+     "text": "x"
+    },
+    "default_scenario": "Morning",
+    "scenarios": {
+     "Evening": {
+      "values": {
+       "title": "Hall"
+      },
+      "at": "2026-07-17T19:00:00Z"
+     },
+     "Morning": {
+      "values": {
+       "title": "Kitchen",
+       "tags": [
+        "a"
+       ]
+      },
+      "at": "2026-07-17T07:00:00Z"
+     }
+    }
+   },
+   "expect": {
+    "values": {
+     "title": "Kitchen",
+     "tags": [
+      "a"
+     ]
+    },
+    "at": "2026-07-17T07:00:00Z",
+    "scenario": "Morning"
+   }
+  },
+  {
+   "id": "defaults-004",
+   "description": "an integer-like scenario name that is not first is the default when named: key order is not read",
+   "template": {
+    "$schema": "https://docs.getaivi.app/schema/custom-template/v1.json",
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "temp": {
+       "type": "number"
+      },
+      "on": {
+       "type": "boolean"
+      },
+      "rows": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "v": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "until": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "pic": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ]
+    },
+    "families": [
+     "system_small"
+    ],
+    "a11y_label": "{title}",
+    "body": {
+     "type": "text",
+     "text": "{title}"
+    },
+    "default_scenario": "12",
+    "scenarios": {
+     "Night": {
+      "at": "2026-07-17T23:30:00Z"
+     },
+     "12": {
+      "values": {
+       "title": "Noon"
+      },
+      "at": "2026-07-17T12:00:00Z"
+     }
+    }
+   },
+   "expect": {
+    "values": {
+     "title": "Noon"
+    },
+    "at": "2026-07-17T12:00:00Z",
+    "scenario": "12"
+   }
+  },
+  {
+   "id": "defaults-005",
+   "description": "names are compared scalar by scalar: K (U+004B) and the Kelvin sign (U+212A) are two scenarios, and the second is named",
+   "template": {
+    "$schema": "https://docs.getaivi.app/schema/custom-template/v1.json",
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "temp": {
+       "type": "number"
+      },
+      "on": {
+       "type": "boolean"
+      },
+      "rows": {
+       "type": "array",
+       "maxItems": 8,
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "v": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "until": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "pic": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title"
+     ]
+    },
+    "families": [
+     "system_small"
+    ],
+    "a11y_label": "{title}",
+    "body": {
+     "type": "text",
+     "text": "{title}"
+    },
+    "default_scenario": "K",
+    "scenarios": {
+     "K": {
+      "values": {
+       "title": "Latin"
+      },
+      "at": "2026-07-17T07:00:00Z"
+     },
+     "K": {
+      "values": {
+       "title": "Kelvin"
+      },
+      "at": "2026-07-17T08:00:00Z"
+     }
+    }
+   },
+   "expect": {
+    "values": {
+     "title": "Kelvin"
+    },
+    "at": "2026-07-17T08:00:00Z",
+    "scenario": "K"
+   }
+  }
+ ]
+}

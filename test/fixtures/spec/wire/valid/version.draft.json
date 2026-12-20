@@ -1,0 +1,106 @@
+{
+  "id": "0196a0c5-2c3d-7d4e-9f50-6b7c8d9e0f13",
+  "number": null,
+  "released": false,
+  "created_at": "2026-11-16T08:00:00Z",
+  "released_at": null,
+  "hash": "0f06d615941d84f26702549897ff3983a266e58400cf5f67ac564d9b610556d4",
+  "requires": {
+    "core": 1,
+    "expr": 1,
+    "spec": 1
+  },
+  "contract": {
+    "actions": {},
+    "inputs": [
+      {
+        "has_default": false,
+        "name": "temp",
+        "nullable": false,
+        "required": true,
+        "type": "number"
+      },
+      {
+        "has_default": false,
+        "items": {
+          "nullable": false,
+          "type": "number"
+        },
+        "max_items": 48,
+        "name": "history",
+        "nullable": false,
+        "required": false,
+        "type": "array"
+      }
+    ],
+    "kinds": [
+      "widget"
+    ],
+    "regions": [],
+    "requires": {
+      "core": 1,
+      "expr": 1,
+      "spec": 1
+    },
+    "sizes": [
+      "system_small",
+      "system_medium",
+      "accessory_rectangular"
+    ]
+  },
+  "body": {
+    "$schema": "https://docs.getaivi.app/schema/custom-template/v1.json",
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "temp": {
+          "type": "number",
+          "x-unit": "°C",
+          "description": "Outside temperature"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "temp"
+      ]
+    },
+    "families": [
+      "system_small",
+      "system_medium",
+      "accessory_rectangular"
+    ],
+    "a11y_label": "{temp} degrees",
+    "body": {
+      "type": "vstack",
+      "children": [
+        {
+          "type": "text",
+          "text": "{format(temp, {max_fraction: 1})} °C"
+        },
+        {
+          "type": "sparkline",
+          "points": "=history",
+          "fallback": {
+            "type": "text",
+            "text": "=temp"
+          }
+        }
+      ]
+    }
+  },
+  "warnings": [
+    {
+      "code": "lint.example_null",
+      "pointer": "/body",
+      "offset": null,
+      "message": "A required field ends up absent with the default scenario's values.",
+      "suggestion": null
+    }
+  ]
+}

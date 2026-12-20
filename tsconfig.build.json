@@ -1,0 +1,16 @@
+{
+  // What `npm pack` ships: src/ as JavaScript in dist/. Node strips types
+  // only outside node_modules, so an installed aivi (`npm install`, `npx`)
+  // can't run the TypeScript sources a checkout runs.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "sourceMap": false,
+    "declaration": true
+  },
+  "include": ["src"]
+}

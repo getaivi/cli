@@ -1,0 +1,41 @@
+{
+  "note": "offset counts Unicode scalar values (code points) of the expression string exactly as it is after JSON decoding, with no normalization. The UTF-16 and UTF-8 offsets are listed only to show they differ; never send them.",
+  "vectors": [
+    {
+      "name": "emoji with a variation selector",
+      "fixture": "validation-issue.offset-after-emoji-with-a-variation-selector",
+      "expression": "='\ud83c\udf21\ufe0f ' + formt(temp)",
+      "offset": 9,
+      "at": "formt",
+      "utf16_offset_for_reference": 10,
+      "utf8_offset_for_reference": 14
+    },
+    {
+      "name": "decomposed accent (combining mark)",
+      "fixture": "validation-issue.offset-after-decomposed-accent",
+      "expression": "='Cafe\u0301 ' + formt(temp)",
+      "offset": 12,
+      "at": "formt",
+      "utf16_offset_for_reference": 12,
+      "utf8_offset_for_reference": 13
+    },
+    {
+      "name": "astral letter",
+      "fixture": "validation-issue.offset-after-astral-letter",
+      "expression": "='\ud835\udcb3' + tmep",
+      "offset": 7,
+      "at": "tmep",
+      "utf16_offset_for_reference": 8,
+      "utf8_offset_for_reference": 10
+    },
+    {
+      "name": "family emoji with joiners",
+      "fixture": "validation-issue.offset-after-family-emoji-with-joiners",
+      "expression": "='\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67' + histroy",
+      "offset": 11,
+      "at": "histroy",
+      "utf16_offset_for_reference": 14,
+      "utf8_offset_for_reference": 24
+    }
+  ]
+}

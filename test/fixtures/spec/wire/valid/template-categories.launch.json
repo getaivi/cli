@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "slug": "essentials",
+      "name": "Essentials",
+      "summary": "Layouts for any number, list or progress",
+      "symbol": "square.grid.2x2.fill",
+      "palette": "graphite",
+      "counts": {
+        "widget": 2,
+        "activity": 0
+      }
+    },
+    {
+      "slug": "deliveries",
+      "name": "Deliveries & Orders",
+      "summary": "Parcels and orders on their way",
+      "symbol": "shippingbox.fill",
+      "palette": "orange",
+      "counts": {
+        "widget": 0,
+        "activity": 1
+      }
+    },
+    {
+      "slug": "sports",
+      "name": "Sports & Scores",
+      "summary": null,
+      "symbol": "sportscourt.fill",
+      "palette": "red",
+      "counts": {
+        "widget": 0,
+        "activity": 0
+      }
+    }
+  ]
+}
