@@ -1,6 +1,7 @@
 // The preview server: the laptop listens, the phone connects, every message
 // after the handshake is encrypted (see protocol.ts).
 import { createServer, type Server } from "node:http";
+import { readFileSync } from "node:fs";
 import { networkInterfaces, hostname } from "node:os";
 import type { AddressInfo, Socket as Tcp } from "node:net";
 import { createHash, randomBytes } from "node:crypto";
@@ -16,7 +17,8 @@ import { DEFAULT_SESSION, SESSION_NAME, type SessionTag } from "./sessions.ts";
 import { phoneAivi, type PhoneSays } from "./phone.ts";
 import { hasScenarioSystem, isScenarioSystem, type ScenarioSystem } from "./defaults.ts";
 
-export const VERSION = "0.1.0";
+/** This aivi's version: the one in package.json, beside src/ and dist/. */
+export const VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 
 type Timing = Record<keyof typeof TIMING, number>;
 

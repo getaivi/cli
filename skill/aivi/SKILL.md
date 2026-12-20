@@ -3,7 +3,7 @@ name: aivi
 description: Write, edit, preview, fix, save and release Aivi custom templates (iPhone and iPad home screen and lock screen widgets, Live Activities) with the `aivi` CLI, pair the person's phone to preview them, and drive the widgets and Live Activities made from them with Aivi's API (sending values, receiving button presses). Use when asked about Aivi templates or widgets, to set up Aivi, or when the person says "Start the Aivi preview" (run `aivi pair`).
 metadata:
   generated-by: aivi
-  aivi-version: "0.1.0"
+  aivi-version: "1.0.0"
 ---
 
 # Aivi custom templates
