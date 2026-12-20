@@ -658,6 +658,7 @@ test("guide: a CRLF guide.md, as a Windows checkout has it, prints as the LF one
     const dir = realpathSync(mkdtempSync(join(tmpdir(), "aivi-eol-")));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     for (const sub of ["bin", "src"]) cpSync(fileURLToPath(new URL(`../${sub}/`, import.meta.url)), join(dir, sub), { recursive: true });
+    cpSync(fileURLToPath(new URL("../package.json", import.meta.url)), join(dir, "package.json"));
     const guide = readFileSync(fileURLToPath(new URL("../guide.md", import.meta.url)), "utf8").replace(/\r\n/g, "\n");
     writeFileSync(join(dir, "guide.md"), guide.replace(/\n/g, eol));
     return dir;
